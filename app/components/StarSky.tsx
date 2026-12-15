@@ -250,9 +250,9 @@ export default function StarSky() {
             </p>
 
             <div className="music-player">
-              <audio
+             <audio
                 ref={audioRef}
-                src={`/music/${songs[selectedSong].file}`}
+                src={`/little-comet/music/${songs[selectedSong].file}`}
                 preload="metadata"
                 onLoadedMetadata={(event) =>
                   setDuration(event.currentTarget.duration)
