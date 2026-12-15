@@ -1,6 +1,9 @@
+
 "use client";
 
 import StarBackground from "../components/StarBackground";
+
+const BASE_PATH = "/little-comet";
 
 export default function ClosingPage() {
   return (
@@ -14,7 +17,7 @@ export default function ClosingPage() {
 
         <div className="atlas-image-container">
           <img
-            src="/cierre-estrellado/Atlas-Star.jpeg"
+            src={`${BASE_PATH}/cierre-estrellado/Atlas%20Star.jpeg`}
             alt="Atlas Star, nuestro cielo estrellado"
             className="atlas-image"
           />
@@ -30,12 +33,15 @@ export default function ClosingPage() {
 
           <span>Con amor, siempre. 💜</span>
         </div>
+
         <button
-            className="closing-home-button"
-            onClick={() => window.location.href = "/"}
-          >
-            Volver a nuestro comienzo ✨
-          </button>
+          className="closing-home-button"
+          onClick={() => {
+            window.location.href = `${BASE_PATH}/`;
+          }}
+        >
+          Volver a nuestro comienzo ✨
+        </button>
       </section>
     </main>
   );
