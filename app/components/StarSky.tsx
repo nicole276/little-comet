@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
+const BASE_PATH = "/little-comet";
+
 const songs = [
   {
     title: "Te encontré",
@@ -128,7 +130,8 @@ export default function StarSky() {
     if (audio.paused) {
       try {
         await audio.play();
-      } catch {
+      } catch (error) {
+        console.error("No se pudo reproducir la canción:", error);
         setIsPlaying(false);
       }
     } else {
@@ -191,7 +194,7 @@ export default function StarSky() {
         ))}
       </div>
 
-        {discovered.length === 9 && (
+      {discovered.length === 9 && (
         <div className="concert-unlock">
           <span>✧</span>
 
@@ -250,9 +253,9 @@ export default function StarSky() {
             </p>
 
             <div className="music-player">
-             <audio
+              <audio
                 ref={audioRef}
-                src={`/little-comet/music/${songs[selectedSong].file}`}
+                src={`${BASE_PATH}/music/${songs[selectedSong].file}`}
                 preload="metadata"
                 onLoadedMetadata={(event) =>
                   setDuration(event.currentTarget.duration)
