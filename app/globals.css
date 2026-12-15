@@ -1,0 +1,1282 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: #080d20;
+}
+
+.welcome {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  background:
+    radial-gradient(ellipse at 50% 45%, #25244d 0%, transparent 55%),
+    radial-gradient(ellipse at 15% 85%, #25204b 0%, transparent 45%),
+    linear-gradient(135deg, #080d20, #11152f, #090d20);
+  color: #fff;
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 750px;
+  text-align: center;
+  animation: appear 1.4s ease both;
+}
+
+.eyebrow {
+  color: #d7c5ef;
+  font-size: 0.7rem;
+  letter-spacing: 5px;
+  margin-bottom: 25px;
+}
+
+.welcome h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 9vw, 6.5rem);
+  font-weight: 500;
+  line-height: 0.95;
+  color: #fff4e6;
+  text-shadow: 0 0 35px #b9a4ff55;
+}
+
+.ornament {
+  color: #e6c98f;
+  font-size: 1.8rem;
+  letter-spacing: 12px;
+  margin: 30px 0;
+}
+
+.description {
+  max-width: 470px;
+  margin: 0 auto;
+  color: #d7d5e7;
+  font-size: 0.95rem;
+  line-height: 1.9;
+  font-weight: 300;
+}
+
+.start-button {
+  margin-top: 40px;
+  padding: 15px 28px;
+  border: 1px solid #d9c49b;
+  border-radius: 40px;
+  background: #d9c49b;
+  color: #17152b;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.start-button:hover {
+  background: transparent;
+  color: #f5e5c3;
+  box-shadow: 0 0 25px #d9c49b55;
+  transform: translateY(-3px);
+}
+
+.start-button span {
+  margin-left: 8px;
+}
+
+.small-note {
+  margin-top: 55px;
+  color: #aaa5c3;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  color: #fff2d2;
+  font-size: 10px;
+  opacity: 0.4;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.star:nth-child(3n) {
+  font-size: 15px;
+  color: #c9b9ff;
+}
+
+.star:nth-child(5n) {
+  font-size: 7px;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+  }
+
+  .description {
+    font-size: 0.85rem;
+  }
+
+  .start-button {
+    padding: 14px 22px;
+    font-size: 0.75rem;
+  }
+}
+
+
+/* =================================
+   SEGUNDA PANTALLA: CIELO MÁGICO
+================================= */
+
+.star-sky {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 55px 20px 30px;
+  overflow: hidden;
+  animation: appear 1s ease both;
+}
+
+.sky-heading {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 650px;
+  text-align: center;
+}
+
+.sky-heading h2 {
+  color: #fff4e6;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.3rem, 6vw, 4rem);
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+.sky-heading > p:not(.eyebrow) {
+  max-width: 450px;
+  margin: auto;
+  color: #d7d5e7;
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+.progress-text {
+  margin-top: 25px;
+  color: #e6c98f;
+  font-size: 0.75rem;
+}
+
+.progress-track {
+  width: 180px;
+  height: 4px;
+  margin: 12px auto;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #ffffff25;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: #e6c98f;
+  transition: width 0.4s ease;
+}
+
+.star-field {
+  position: relative;
+  width: min(100%, 750px);
+  height: min(58vh, 480px);
+  min-height: 350px;
+  margin-top: 15px;
+}
+
+.floating-star {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 55px;
+  height: 65px;
+  border: none;
+  background: transparent;
+  color: #f6dfa8;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  animation: float-star 4s ease-in-out infinite;
+  transition: filter 0.3s ease;
+}
+
+.star-symbol {
+  font-size: 2.5rem;
+  line-height: 1;
+  text-shadow: 0 0 12px #f6dfa8, 0 0 30px #bca5ff;
+  transition: transform 0.3s ease;
+}
+
+.star-number {
+  font-size: 0.65rem;
+  color: #e8ddff;
+  opacity: 0.8;
+}
+
+.floating-star:hover .star-symbol {
+  transform: scale(1.5);
+}
+
+.floating-star.discovered .star-symbol {
+  color: #ffffff;
+  text-shadow: 0 0 15px #ffffff, 0 0 35px #d5aaff;
+}
+
+@keyframes float-star {
+  0%, 100% {
+    transform: translate(-50%, -50%) translateY(0);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) translateY(-13px);
+  }
+}
+
+/* TARJETA DE LA CANCIÓN */
+
+
+.song-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #050817d9;
+  backdrop-filter: blur(9px);
+  animation: appear 0.3s ease;
+  overflow-y: auto;
+}
+
+
+.song-card {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 30px 28px;
+  border: 1px solid #d9c49b66;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #242344, #10152d);
+  text-align: center;
+  box-shadow: 0 0 50px #b9a4ff22;
+  animation: appear 0.4s ease;
+}
+
+.dedication-text {
+  white-space: pre-line;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-top: 15px;
+  color: #d7d5e7;
+}
+
+
+.close-modal {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.modal-star {
+  display: block;
+  margin-bottom: 15px;
+  color: #f6dfa8;
+  font-size: 3rem;
+  text-shadow: 0 0 20px #f6dfa8;
+}
+
+.song-card h3 {
+  margin-top: 15px;
+  color: #fff4e6;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-weight: 500;
+}
+
+.song-artist {
+  margin-top: 5px;
+  color: #c9b9e9;
+  font-size: 0.85rem;
+}
+
+.modal-divider {
+  margin: 25px 0;
+  color: #e6c98f;
+}
+
+.reason-label {
+  color: #d9c49b;
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+}
+
+.song-card h4 {
+  margin-top: 12px;
+  color: #fff4e6;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.modal-note {
+  margin-top: 15px;
+  color: #d7d5e7;
+  font-size: 0.8rem;
+  line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+  .star-sky {
+    padding-top: 45px;
+  }
+
+  .star-field {
+    height: 430px;
+    min-height: 350px;
+  }
+
+  .floating-star {
+    width: 45px;
+  }
+
+  .star-symbol {
+    font-size: 2rem;
+  }
+
+  
+  .song-card {
+    padding: 30px 22px;
+    max-height: calc(100dvh - 30px);
+  }
+
+}
+
+/* REPRODUCTOR MUSICAL */
+
+.music-player {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  margin: 25px 0;
+  padding: 16px;
+  border: 1px solid rgba(210, 190, 255, 0.25);
+  border-radius: 18px;
+  background: rgba(35, 27, 67, 0.65);
+  backdrop-filter: blur(12px);
+}
+
+.player-button {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c7a5ff, #8c6bd6);
+  color: #201638;
+  font-size: 20px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.player-button:hover {
+  transform: scale(1.1);
+}
+
+.player-timeline {
+  flex: 1;
+  min-width: 0;
+}
+
+.player-timeline input {
+  width: 100%;
+  accent-color: #c7a5ff;
+  cursor: pointer;
+}
+
+.player-times {
+  display: flex;
+  justify-content: space-between;
+  color: #d8cbed;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.music-player button:focus-visible,
+.music-player input:focus-visible {
+  outline: 2px solid #e1c8ff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .music-player {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .player-button {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+
+
+/* ============================= */
+/* SECCIÓN: NUESTRO PRIMER CONCIERTO */
+/* ============================= */
+
+.concert-section {
+  position: relative;
+  width: 100%;
+  padding: 80px 25px;
+  overflow: hidden;
+  color: #fff4e6;
+  text-align: center;
+}
+
+.concert-header {
+  max-width: 700px;
+  margin: 0 auto 45px;
+}
+
+.concert-star {
+  display: block;
+  margin-bottom: 15px;
+  color: #f6dfa8;
+  font-size: 2.5rem;
+  text-shadow: 0 0 20px #f6dfa8;
+}
+
+.concert-subtitle,
+.gallery-subtitle,
+.music-label {
+  color: #d9c49b;
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+}
+
+.concert-header h2 {
+  margin: 18px 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 500;
+}
+
+.concert-intro {
+  max-width: 520px;
+  margin: auto;
+  color: #c9b9e9;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+/* DEDICATORIA */
+
+.concert-dedication {
+  max-width: 650px;
+  margin: 0 auto 55px;
+  padding: 30px;
+  border: 1px solid #d9c49b55;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #242344aa, #10152dcc);
+  box-shadow: 0 0 40px #b9a4ff15;
+}
+
+.concert-dedication p {
+  margin-bottom: 17px;
+  color: #d7d5e7;
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+
+.concert-dedication span {
+  display: block;
+  margin-top: 25px;
+  color: #e6c98f;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-style: italic;
+}
+
+/* MÚSICA */
+
+.concert-music {
+  max-width: 420px;
+  margin: 0 auto 75px;
+  padding: 30px 20px;
+  border: 1px solid #d9c49b55;
+  border-radius: 20px;
+  background: #191a36;
+}
+
+.concert-music h3 {
+  margin: 15px 0 5px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.concert-music > p:not(.music-label) {
+  color: #c9b9e9;
+  font-size: 0.85rem;
+}
+
+.concert-play-button {
+  margin-top: 22px;
+  padding: 12px 25px;
+  border: 1px solid #d9c49b;
+  border-radius: 30px;
+  background: transparent;
+  color: #fff4e6;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.concert-play-button:hover {
+  background: #d9c49b;
+  color: #191a36;
+  box-shadow: 0 0 20px #d9c49b55;
+}
+
+/* GALERÍA POLAROID */
+
+.concert-gallery {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.concert-gallery h3 {
+  margin: 15px 0 45px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-weight: 500;
+}
+
+.gallery-hint {
+  margin-top: -30px;
+  margin-bottom: 30px;
+  color: #c9b9e9;
+  font-size: 0.8rem;
+}
+
+.polaroid-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+}
+
+.polaroid {
+  width: 190px;
+  padding: 10px 10px 18px;
+  border: none;
+  background: #fffaf0;
+  box-shadow: 0 10px 30px #00000066;
+  transform: rotate(-3deg);
+  transition: transform 0.35s ease;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.polaroid:nth-child(even) {
+  transform: rotate(4deg);
+}
+
+.polaroid:hover {
+  z-index: 2;
+  transform: rotate(0deg) scale(1.08) translateY(-8px);
+}
+
+.polaroid:focus-visible {
+  outline: 2px solid #e6c98f;
+  outline-offset: 5px;
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  background: #eee9df;
+}
+
+.polaroid span {
+  display: block;
+  margin: 12px 0 0;
+  color: #353044;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+}
+
+/* FOTOGRAFÍA AMPLIADA */
+
+.photo-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #050817ed;
+  backdrop-filter: blur(10px);
+  animation: appear 0.3s ease;
+}
+
+.photo-lightbox-content {
+  position: relative;
+  max-width: 850px;
+  max-height: 90vh;
+  padding: 18px 18px 12px;
+  border: 1px solid #d9c49b77;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #242344, #10152d);
+  text-align: center;
+  box-shadow: 0 0 50px #b9a4ff33;
+  animation: appear 0.3s ease;
+}
+
+.photo-lightbox-content img {
+  display: block;
+  max-width: 100%;
+  max-height: 72vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  margin: auto;
+  border-radius: 5px;
+}
+
+.photo-lightbox-content p {
+  margin-top: 12px;
+  color: #e6c98f;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+}
+
+.photo-close {
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #d9c49b;
+  border-radius: 50%;
+  background: #242344;
+  color: white;
+  font-size: 1.7rem;
+  cursor: pointer;
+}
+
+/* DESBLOQUEO DEL CONCIERTO */
+
+.concert-unlock {
+  max-width: 500px;
+  margin: 45px auto;
+  padding: 30px 20px;
+  text-align: center;
+  animation: appear 0.8s ease;
+}
+
+.concert-unlock span {
+  color: #f6dfa8;
+  font-size: 2rem;
+}
+
+.concert-unlock p {
+  margin: 12px 0;
+  color: #d7d5e7;
+  line-height: 1.7;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .concert-section {
+    padding: 55px 18px;
+  }
+
+  .concert-dedication {
+    padding: 23px 18px;
+  }
+
+  .polaroid-gallery {
+    gap: 20px;
+  }
+
+  .polaroid {
+    width: 145px;
+    padding: 8px 8px 14px;
+  }
+
+  .polaroid img {
+    height: 145px;
+  }
+
+  .concert-gallery h3 {
+    font-size: 2rem;
+  }
+
+  .photo-lightbox-content {
+    max-width: 100%;
+    padding: 12px;
+  }
+
+  .photo-lightbox-content img {
+    max-height: 75vh;
+  }
+
+  .photo-close {
+    top: -12px;
+    right: -8px;
+  }
+}
+
+/* INVITACIÓN A NUESTRA CARTA */
+
+.concert-letter-invitation {
+  max-width: 600px;
+  margin: 90px auto 35px;
+  padding: 35px 25px;
+  text-align: center;
+  border-top: 1px solid #bba4ce66;
+}
+
+.concert-letter-invitation > span {
+  color: #e7c99e;
+  font-size: 1.5rem;
+}
+
+.concert-letter-invitation h3 {
+  color: #f4dcb5;
+  font-family: Georgia, serif;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin: 20px 0;
+}
+
+.concert-letter-invitation p {
+  color: #ded5e9;
+  line-height: 1.9;
+  margin-bottom: 28px;
+}
+
+.concert-letter-button {
+  padding: 15px 25px;
+  border: 1px solid #bba4ce;
+  border-radius: 30px;
+  background: linear-gradient(145deg, #302747, #171b36);
+  color: #f8e6c9;
+  font-family: Georgia, serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.concert-letter-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px #b89ad333;
+}
+
+/* ============================= */
+/* SECCIÓN: CARTA DE AMOR */
+/* ============================= */
+
+.letter-section {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  padding: 70px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #fff4e6;
+  text-align: center;
+}
+
+.letter-intro {
+  max-width: 650px;
+  animation: letterFade 1s ease;
+}
+
+.letter-intro h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(2.3rem, 6vw, 4rem);
+  color: #f4dcb5;
+  margin: 20px 0;
+}
+
+.letter-description {
+  max-width: 480px;
+  margin: 0 auto 40px;
+  color: #ded5e9;
+  line-height: 1.9;
+}
+
+.envelope-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin: 0 auto;
+  padding: 25px 45px;
+  border: 1px solid #bba4ce;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #302747, #171b36);
+  color: #f8e6c9;
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.envelope-button:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 35px #b89ad333;
+}
+
+.envelope-icon {
+  font-size: 4rem;
+}
+
+.letter-intro .small-note {
+  margin-top: 35px;
+  color: #bba9cc;
+  font-style: italic;
+}
+
+.letter-paper {
+  width: min(100%, 760px);
+  padding: clamp(30px, 6vw, 65px);
+  background: #f6eddd;
+  color: #493b42;
+  border-radius: 5px;
+  box-shadow: 0 20px 60px #00000066;
+  text-align: left;
+  animation: letterFade 1s ease;
+}
+
+.letter-eyebrow {
+  text-align: center;
+  color: #9a7894;
+  letter-spacing: 3px;
+  font-size: 0.75rem;
+}
+
+.letter-paper h2 {
+  font-family: Georgia, serif;
+  text-align: center;
+  color: #74546f;
+  font-size: 2rem;
+  margin: 30px 0;
+}
+
+.letter-paper > p:not(.letter-eyebrow):not(.letter-signature) {
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+  line-height: 2;
+  margin-bottom: 20px;
+}
+
+.letter-signature {
+  text-align: right;
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: #8b6686;
+  margin-top: 45px;
+}
+
+@keyframes letterFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .letter-section {
+    padding: 45px 18px;
+  }
+
+  .envelope-button {
+    padding: 22px 35px;
+  }
+
+  .letter-paper {
+    padding: 30px 23px;
+  }
+
+  .letter-paper > p:not(.letter-eyebrow):not(.letter-signature) {
+    font-size: 0.98rem;
+  }
+}
+
+
+/* ============================= */
+/* LIBRITO DE NUESTRA CARTA */
+/* ============================= */
+
+.letter-book {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  animation: letterFade 0.8s ease;
+}
+
+.letter-paper {
+  position: relative;
+  width: min(100%, 760px);
+  min-height: 720px;
+  padding: 55px 65px;
+  background:
+    linear-gradient(
+      90deg,
+      #e9ddca 0%,
+      #f8f0e2 5%,
+      #f6eddd 50%,
+      #f8f0e2 100%
+    );
+  color: #493b42;
+  border-radius: 5px 14px 14px 5px;
+  box-shadow:
+    0 20px 60px #00000066,
+    inset 8px 0 15px #bda98b33;
+  text-align: left;
+}
+
+.letter-eyebrow {
+  text-align: center;
+  color: #9a7894;
+  letter-spacing: 3px;
+  font-size: 0.75rem;
+  margin-bottom: 25px;
+}
+
+.letter-paper h2 {
+  font-family: Georgia, serif;
+  text-align: center;
+  color: #74546f;
+  font-size: 2rem;
+  margin: 20px 0 30px;
+}
+
+.letter-content p {
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.85;
+  margin-bottom: 17px;
+  text-align: justify;
+}
+
+.letter-signature {
+  text-align: right !important;
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: #8b6686;
+  margin-top: 35px;
+}
+
+.letter-page-number {
+  position: absolute;
+  bottom: 22px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: #a58c9f;
+  font-family: Georgia, serif;
+  font-size: 0.8rem;
+}
+
+.letter-navigation {
+  width: min(100%, 760px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: #ded5e9;
+  font-size: 0.9rem;
+}
+
+.letter-nav-button {
+  padding: 12px 20px;
+  border: 1px solid #bba4ce;
+  border-radius: 25px;
+  background: #302747;
+  color: #f8e6c9;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.letter-nav-button:hover:not(:disabled) {
+  background: #514064;
+  transform: translateY(-3px);
+}
+
+.letter-nav-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .letter-paper {
+    min-height: 0;
+    padding: 35px 25px 65px;
+  }
+
+  .letter-content p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .letter-navigation {
+    font-size: 0.75rem;
+  }
+
+  .letter-nav-button {
+    padding: 10px 13px;
+    font-size: 0.8rem;
+  }
+}
+
+/* ============================= */
+/* ESCRITURA DE NUESTRA CARTA */
+/* ============================= */
+
+.typing-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  color: #9a7894;
+  font-weight: bold;
+  animation: cursorBlink 0.8s infinite;
+}
+
+@keyframes cursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+/* ============================= */
+/* TRANSICIÓN ENTRE PÁGINAS */
+/* ============================= */
+
+.letter-paper.page-entering {
+  animation: letterPageEnter 0.65s ease both;
+}
+
+.letter-paper.page-leaving {
+  animation: letterPageLeave 0.42s ease both;
+  pointer-events: none;
+}
+
+@keyframes letterPageEnter {
+  from {
+    opacity: 0;
+    transform: translateX(35px) translateY(8px);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes letterPageLeave {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(-35px) translateY(5px);
+    filter: blur(3px);
+  }
+}
+
+/* ============================= */
+/* CIERRE: ATLAS STAR */
+/* ============================= */
+
+.closing-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  padding: 55px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: #050817;
+  color: #fff4e6;
+}
+
+.closing-content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1050px);
+  text-align: center;
+  animation: letterFade 1.2s ease;
+}
+
+.closing-subtitle {
+  color: #d8c5ec;
+  letter-spacing: 4px;
+  font-size: 0.75rem;
+  margin-bottom: 30px;
+}
+
+.atlas-image-container {
+  width: 100%;
+  max-height: 75vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.atlas-image {
+  display: block;
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 0 45px #a88bdb22;
+}
+
+.closing-message {
+  max-width: 650px;
+  margin: 35px auto 0;
+}
+
+.closing-message span:first-child {
+  color: #e7c99e;
+  font-size: 1.4rem;
+}
+
+.closing-message p {
+  color: #f8e6c9;
+  font-family: Georgia, serif;
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  line-height: 1.7;
+  margin: 18px 0;
+}
+
+.closing-message span:last-child {
+  color: #cbb8df;
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .closing-page {
+    padding: 35px 15px;
+  }
+
+  .atlas-image-container,
+  .atlas-image {
+    max-height: 65vh;
+  }
+}
+
+/* BOTÓN PARA VOLVER AL INICIO */
+.closing-home-button {
+  margin-top: 30px;
+  padding: 13px 28px;
+  border: 1px solid #bba4ce;
+  border-radius: 30px;
+  background: #302747;
+  color: #f8e6c9;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.closing-home-button:hover {
+  background: #514064;
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px #bba4ce44;
+}
