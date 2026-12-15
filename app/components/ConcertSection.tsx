@@ -4,14 +4,16 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
+const BASE_PATH = "/little-comet";
+
 const photos = [
-  "/concierto/foto1.jpg",
-  "/concierto/foto2.jpg",
-  "/concierto/foto3.jpg",
-  "/concierto/foto4.jpg",
-  "/concierto/foto5.jpg",
-  "/concierto/foto6.jpg",
-  "/concierto/foto7.jpg",
+  `${BASE_PATH}/concierto/foto1.jpg`,
+  `${BASE_PATH}/concierto/foto2.jpg`,
+  `${BASE_PATH}/concierto/foto3.jpg`,
+  `${BASE_PATH}/concierto/foto4.jpg`,
+  `${BASE_PATH}/concierto/foto5.jpg`,
+  `${BASE_PATH}/concierto/foto6.jpg`,
+  `${BASE_PATH}/concierto/foto7.jpg`,
 ];
 
 export default function ConcertSection() {
@@ -84,7 +86,7 @@ export default function ConcertSection() {
 
         <audio
           ref={audioRef}
-          src="/music/Un-Solo-Corazón.m4a"
+          src={`${BASE_PATH}/music/Un-Solo-Corazón.m4a`}
           preload="metadata"
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
@@ -148,7 +150,6 @@ export default function ConcertSection() {
       </div>
 
       {selectedPhoto && (
-        
         <div
           className="photo-lightbox"
           onClick={() => setSelectedPhoto(null)}
