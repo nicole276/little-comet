@@ -17,7 +17,7 @@ export default function ClosingPage() {
 
         <div className="atlas-image-container">
           <img
-            src={`${BASE_PATH}/cierre-estrellado/Atlas%20Star.jpeg`}
+            src={`${BASE_PATH}/cierre-estrellado/Atlas-Star.jpeg`}
             alt="Atlas Star, nuestro cielo estrellado"
             className="atlas-image"
           />
