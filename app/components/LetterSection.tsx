@@ -37,9 +37,9 @@ export default function LetterSection() {
 
       `No quiero que esta carta sea solamente una celebración de los nueve meses que llevamos juntos. También quiero que sea un recordatorio de todo lo que siento por ti, de lo que significas para mí y de las ganas que tengo de seguir construyendo nuestra historia.`,
 
-      `No sé qué nos espera más adelante, pero sí sé que quiero descubrirlo contigo. Quiero seguir sumando meses, experiencias, fotografías, canciones y recuerdos. Quiero seguir encontrando razones para enamorarme de ti, incluso en las cosas más pequeñas. Y si hoy me preguntaran si volvería a elegirte, no tendría que pensarlo dos veces: volvería a ser tú, una y mil veces.`,
+      `No sé qué nos espera más adelante, pero sí sé que quiero descubrirlo contigo. Quiero seguir sumando meses, experiencias, fotografías, canciones y recuerdos. Quiero seguir encontrando razones para enamorarme de ti, incluso en las cosas más pequeñas. Y si hoy me preguntaran si volvería a elegirte, no tendría que pensarlo dos veces: volverías a ser tú, una y mil veces.`,
 
-      `Felices nueve meses, mi niño. Gracias por ser parte de mi vida y por hacer que esta historia sea tan nuestra. Te quiero muchísimo. 💗`,
+      `Felices nueve meses, mi niño. Gracias por ser parte de mi vida y por hacer que esta historia sea tan nuestra. Te amo muchísimo. 💗`,
 
       `Con todo mi amor, siempre. 💜`,
     ],
