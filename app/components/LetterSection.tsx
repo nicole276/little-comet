@@ -91,11 +91,10 @@ export default function LetterSection() {
         <div className="letter-intro">
           <p className="eyebrow">UNA ÚLTIMA SORPRESA</p>
 
-          <h1>Algo que quiero decirte...</h1>
+          <h1>Hay algo que quiero que sepas...</h1>
 
           <p className="letter-description">
-            Hay sentimientos que merecen más que una canción.
-            Por eso, guardé unas palabras especialmente para ti.
+            Entre tantos momentos que hemos compartido, hay palabras que todavía quiero dedicarte. Esta vez, quiero que las leas despacito.
           </p>
 
           <button
