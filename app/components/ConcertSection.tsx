@@ -4,7 +4,8 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
-const BASE_PATH = "/little-comet";
+const BASE_PATH =
+  process.env.NODE_ENV === "production" ? "/little-comet" : "";
 
 const photos = [
   `${BASE_PATH}/concierto/foto1.jpg`,
@@ -81,12 +82,12 @@ export default function ConcertSection() {
       <div className="concert-music">
         <p className="music-label">LA CANCIÓN DE AQUELLA NOCHE</p>
 
-        <h3>Un solo corazón</h3>
+        <h3>Daría La Vida Por Ti</h3>
         <p>Hebert Vargas</p>
 
         <audio
           ref={audioRef}
-          src={`${BASE_PATH}/music/Un-Solo-Corazón.m4a`}
+          src={`${BASE_PATH}/music/Daria-La-Vida-Por-Ti.m4a`}
           preload="metadata"
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}

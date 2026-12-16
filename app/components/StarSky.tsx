@@ -4,7 +4,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
-const BASE_PATH = "/little-comet";
+const BASE_PATH =
+  process.env.NODE_ENV === "production" ? "/little-comet" : "";
 
 const songs = [
   {
@@ -12,63 +13,63 @@ const songs = [
     artist: "El Vega",
     reason: "Gracias por existir",
     file: "te-encontre.m4a",
-    dedication: `Hay encuentros que parecen casualidad, pero terminan convirtiéndose en algo maravilloso. Entre tantas personas y tantos caminos, qué bonito que coincidimos tú y yo. Gracias por existir y por permitirme descubrir lo especial que eres. Me alegra muchísimo haberte encontrado. 💜`,
+    dedication: `Entre tantas personas y tantos caminos, qué bonito que coincidimos tú y yo. No sé cómo habría sido mi historia sin encontrarte, pero sí sé que me encanta que ahora formes parte de ella. 💜`,
   },
   {
-    title: "Vivo pensando en ti",
-    artist: "Pipe Peláez",
-    reason: "Gracias por apoyarme",
-    file: "vivo-pensando-en-ti.m4a",
-    dedication: `Gracias por estar para mí, por escucharme y por hacerme sentir acompañada incluso en los días difíciles. A veces, un pequeño detalle tuyo puede cambiar todo mi día. Quiero que sepas que valoro muchísimo cada esfuerzo que haces por mí. 💗`,
+    title: "Casi un hechizo",
+    artist: "Jerry Rivera",
+    reason: "Lo que provocas en mí",
+    file: "Casi-un-Hechizo.m4a",
+    dedication: `Hay algo en ti que hace que mis días sean diferentes. Tu forma de mirarme, de abrazarme y de hacerme sonreír tiene una magia que todavía no sé explicar. ✨`,
   },
   {
-    title: "Morena",
-    artist: "Beéle",
-    reason: "Mi lugar seguro",
-    file: "morena.m4a",
-    dedication: `Contigo he encontrado una tranquilidad que me encanta. Me gusta poder ser yo, reírme por cualquier tontería y disfrutar hasta de los momentos más sencillos. No necesitas hacer demasiado: muchas veces, simplemente estar contigo es suficiente. 🥹`,
+    title: "Tú y yo, dos locos",
+    artist: "Joan Sebastian",
+    reason: "Nuestra complicidad",
+    file: "Tu-Y-Yo-Dos-Locos.m4a",
+    dedication: `Me encanta que podamos ser nosotros mismos, reírnos por cualquier cosa y crear nuestros propios momentos. Qué bonito encontrar a alguien con quien compartir tantas locuras. ❤️`,
   },
   {
     title: "Si te interesa",
     artist: "Beéle",
-    reason: "Lo que admiro de ti",
+    reason: "Todo lo que quiero compartir",
     file: "si-te-interesa.m4a",
-    dedication: `Admiro tu manera de querer, tus detalles y esos esfuerzos que haces para compartir conmigo. Quizás no siempre te lo digo, pero veo y valoro cada cosita que haces. Me encanta descubrir cada día nuevas razones para admirarte. 💜`,
+    dedication: `Quiero seguir descubriéndote, conocer cada parte de ti y compartir contigo todo eso que todavía nos falta vivir. Me interesas tú, incluso en los pequeños detalles. 💗`,
   },
   {
-    title: "Agarra mi mano",
-    artist: "Sean Paul",
-    reason: "Juntos, siempre",
-    file: "agarra-mi-mano.m4a",
-    dedication: `Me emociona pensar en todas las aventuras y recuerdos que todavía nos esperan. No necesito que todo sea perfecto, solo quiero que sigamos caminando juntos, aprendiendo y eligiéndonos. Qué bonito es imaginar tantos momentos contigo. ❤️`,
+    title: "Entre Nos",
+    artist: "Ryan Castro",
+    reason: "Lo que es solamente nuestro",
+    file: "Entre-Nos.m4a",
+    dedication: `Me gustan nuestras miradas, nuestras conversaciones y esas pequeñas cosas que quizás nadie más entiende. Tenemos una historia que se siente muy nuestra, y eso me encanta. 🥹`,
+  },
+  {
+    title: "Carolina",
+    artist: "Karol G",
+    reason: "La felicidad de tenerte",
+    file: "Carolina.m4a",
+    dedication: `Me haces feliz de maneras muy sencillas: con tus ocurrencias, tus detalles y esa forma tan tuya de alegrarme el día. Me encanta disfrutar la vida contigo. 💜`,
   },
   {
     title: "Día tras día",
     artist: "Andrés Cepeda",
-    reason: "Nuestra historia",
+    reason: "Elegirnos cada día",
     file: "dia-tras-dia.m4a",
-    dedication: `Nuestra historia está hecha de conversaciones, risas, detalles y momentos que guardo con muchísimo cariño. Me encanta mirar atrás y recordar cómo comenzó todo. Y todavía me emociona pensar en todas las páginas que nos faltan por escribir. 📖`,
-  },
-  {
-    title: "Tiempo perdido",
-    artist: "Bad Bunny",
-    reason: "En los días difíciles",
-    file: "tiempo-perdido.m4a",
-    dedication: `Quiero estar contigo no solamente cuando todo sea bonito, sino también cuando los días pesen un poquito más. Quiero escucharte, acompañarte y recordarte que no tienes que poder con todo tú solo. También quiero ser un lugar bonito para ti. 💗`,
+    dedication: `No quiero que lo nuestro sea solamente una colección de momentos bonitos. Quiero seguir construyendo una historia contigo, con paciencia, cariño y muchas ganas de estar juntos. ❤️`,
   },
   {
     title: "Cómo te extraño mi amor",
     artist: "Leo Dan",
-    reason: "Siempre hay algo de ti en mí",
+    reason: "Siempre estás en mis pensamientos",
     file: "como-te-extrano.m4a",
-    dedication: `A veces cualquier canción, lugar o pequeño detalle termina recordándome a ti. Te has convertido en parte de tantos momentos de mis días que hasta cuando no estás cerquita encuentro algo que me lleva a pensarte. Y sí, a veces te extraño incluso después de despedirnos. 💜`,
+    dedication: `A veces te extraño incluso cuando acabamos de despedirnos. Te has vuelto parte de mis días y siempre encuentro alguna excusa para recordarte y sonreír. 💗`,
   },
   {
     title: "Mi sueño",
     artist: "Fonseca",
     reason: "Te elegiría otra vez",
     file: "mi-sueno.m4a",
-    dedication: `Si pudiera volver al día en que nuestros caminos se cruzaron, volvería a conocerte, a vivir cada momento y a descubrir todo lo bonito que hay en ti. Estos nueve meses han sido una historia que guardo en mi corazón. Y si pudiera comenzar de nuevo, volvería a encontrarte y a elegirte. 💜`,
+    dedication: `Si pudiera volver al principio de nuestra historia, volvería a encontrarte y a elegirte. Estos nueve meses son apenas una parte de todo lo bonito que todavía quiero vivir contigo. 💜`,
   },
 ];
 
