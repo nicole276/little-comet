@@ -82,12 +82,12 @@ export default function ConcertSection() {
       <div className="concert-music">
         <p className="music-label">LA CANCIÓN DE AQUELLA NOCHE</p>
 
-        <h3>Daría La Vida Por Ti</h3>
+        <h3>Voy a Amarte</h3>
         <p>Hebert Vargas</p>
 
         <audio
           ref={audioRef}
-          src={`${BASE_PATH}/music/Daria-La-Vida-Por-Ti.m4a`}
+          src={`${BASE_PATH}/music/Voy-a-Amarte.m4a`}
           preload="metadata"
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
